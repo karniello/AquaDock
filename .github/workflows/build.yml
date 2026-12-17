@@ -32,7 +32,7 @@ jobs:
         run: npm install
 
       - name: Gerar instalador (.exe)
-        run: npm run dist
+        run: npm run dist -- --publish never
 
       - name: Anexar instalador à release
         shell: pwsh
