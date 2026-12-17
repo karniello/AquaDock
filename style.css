@@ -290,3 +290,10 @@ body.dock-autohide:hover .dock {
 .app-item .app-name {
   flex: 1;
 }
+
+/* v1.2.0 — barra com tamanho dinâmico e orientações */
+body { display: flex; align-items: center; justify-content: center; height: 100vh; }
+body.dock-left .dock, body.dock-right .dock { flex-direction: column; }
+body.dock-left .dock-item:hover, body.dock-right .dock-item:hover { transform: scale(1.25); }
+.dock-item img { width: 78%; height: 78%; object-fit: contain; }
+.dock-item .icon-wrapper { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }

@@ -2,6 +2,32 @@
 
 Todas as mudanças relevantes do Aqua Dock são registradas aqui, por versão.
 
+## v1.2.0 — 2026-12-16
+
+Correção do problema "abro o app e não consigo configurar nada": o painel
+de configurações vivia dentro da janela da barra (160 px de altura) e
+ficava cortado/inacessível.
+
+### Adicionado
+
+- **Janela de Configurações própria** (560×680, com abas): Aparência
+  (tema, transparência, tamanho dos ícones, posição, monitor), Atalhos e
+  ícones (lista editável, seletor de ícones SVG, imagem personalizada),
+  Comportamento (topo, auto-hide, auto-start, iniciar oculto, atalho
+  global) e Backup (exportar/importar/restaurar).
+- Abrir as configurações pelo botão ⋮ da barra, pelo clique direito na
+  barra, pelo menu da bandeja — e automaticamente na primeira execução.
+- **Arrastar arquivos/pastas para a barra** cria atalhos automaticamente.
+- **Barra com tamanho dinâmico**: a janela acompanha a quantidade e o
+  tamanho dos ícones e a orientação (horizontal ou vertical nas laterais).
+
+### Alterado
+
+- O painel embutido na janela da barra foi removido; `index.html`/`app.js`
+  agora cuidam só da barra, e `settings.html`/`settings.js` das
+  configurações. Mudanças salvam na hora e a barra atualiza ao vivo
+  (broadcast `config-updated`).
+
 ## v1.1.0 — 2026-12-16
 
 Versão de completude e correções: os recursos previstos no código foram

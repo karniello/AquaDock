@@ -126,7 +126,8 @@ npm run dist
 
 ### Inicialização automática
 
-Abra o painel (ícone ⋮) e marque "Iniciar automaticamente com o Windows".
+Abra as Configurações (botão ⋮ da barra, clique direito na barra ou menu
+da bandeja), aba Comportamento, e marque "Iniciar com o Windows".
 A escolha fica salva e o Aqua Dock passa a abrir junto com o Windows; para
 desativar, desmarque a mesma opção.
 
@@ -186,9 +187,9 @@ pede a URL do repositório remoto e envia o código para a branch `main`.
 ## Versões
 
 O histórico de versões fica no [CHANGELOG.md](CHANGELOG.md). Versão atual:
-**v1.1.0** — bandeja do sistema, export/import de configurações,
-multi-monitor, atalho global customizável, ícones personalizados e
-correções da revisão completa do código.
+**v1.2.0** — janela de Configurações própria com abas (aparência,
+atalhos e ícones, comportamento, backup), barra com tamanho dinâmico e
+arrastar arquivos para criar atalhos.
 
 ## Observações
 

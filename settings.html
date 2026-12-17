@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aqua Dock — Configurações</title>
+  <link rel="stylesheet" href="settings.css" />
+</head>
+<body>
+  <header>
+    <h1>Aqua Dock</h1>
+    <p>Configurações da barra e dos atalhos</p>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="aparencia">Aparência</button>
+    <button class="tab" data-tab="atalhos">Atalhos e ícones</button>
+    <button class="tab" data-tab="comportamento">Comportamento</button>
+    <button class="tab" data-tab="backup">Backup</button>
+  </nav>
+
+  <section id="tab-aparencia" class="tab-content active">
+    <div class="card">
+      <label class="row-label">Tema visual</label>
+      <div class="radio-group">
+        <label><input type="radio" name="theme" value="aqua" /> Aqua (clarinho)</label>
+        <label><input type="radio" name="theme" value="dark" /> Escuro</label>
+        <label><input type="radio" name="theme" value="colorful" /> Colorido</label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="range-row">
+        <label>Transparência da barra</label>
+        <input type="range" id="opacity" min="10" max="100" value="85" />
+        <span id="opacity-value">85%</span>
+      </div>
+      <div class="range-row">
+        <label>Tamanho dos ícones</label>
+        <input type="range" id="iconSize" min="32" max="128" value="64" />
+        <span id="iconSize-value">64px</span>
+      </div>
+      <label class="check"><input type="checkbox" id="toggleMagnification" /> Ampliar ícones ao passar o mouse</label>
+    </div>
+
+    <div class="card">
+      <label class="row-label">Posição na tela</label>
+      <div class="radio-group">
+        <label><input type="radio" name="position" value="bottom" /> Embaixo</label>
+        <label><input type="radio" name="position" value="top" /> Em cima</label>
+        <label><input type="radio" name="position" value="left" /> Esquerda</label>
+        <label><input type="radio" name="position" value="right" /> Direita</label>
+      </div>
+      <label class="row-label" for="monitorSelect">Monitor</label>
+      <select id="monitorSelect"></select>
+    </div>
+  </section>
+
+  <section id="tab-atalhos" class="tab-content">
+    <div class="card">
+      <label class="row-label">Atalhos da barra</label>
+      <p class="hint">Clique em um atalho para editar nome, destino e ícone. Arraste arquivos ou pastas para a barra para criar atalhos rapidamente.</p>
+      <div id="appsList"></div>
+      <button id="resetApps" class="secondary">Restaurar atalhos padrão</button>
+    </div>
+
+    <div class="card">
+      <label class="row-label" id="formTitle">Adicionar atalho</label>
+      <input type="text" id="newAppName" placeholder="Nome do atalho" />
+      <input type="text" id="newAppUrl" placeholder="URL (https://...) ou caminho (C:\...)" />
+      <label class="row-label">Ícone</label>
+      <div id="iconPicker" class="icon-picker"></div>
+      <label class="check">Ou use uma imagem sua:
+        <input type="file" id="newAppIcon" accept="image/*" />
+      </label>
+      <div class="button-row">
+        <button id="addApp">Adicionar à barra</button>
+        <button id="cancelEdit" class="secondary hidden">Cancelar edição</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-comportamento" class="tab-content">
+    <div class="card">
+      <label class="check"><input type="checkbox" id="toggleAlwaysOnTop" /> Sempre no topo</label>
+      <label class="check"><input type="checkbox" id="toggleAutoHide" /> Ocultar automaticamente</label>
+      <label class="check"><input type="checkbox" id="toggleAutoStart" /> Iniciar com o Windows</label>
+      <label class="check"><input type="checkbox" id="toggleStartHidden" /> Iniciar oculto (mostrar pelo atalho ou bandeja)</label>
+    </div>
+
+    <div class="card">
+      <label class="row-label">Atalho global (mostrar/ocultar)</label>
+      <div class="range-row">
+        <input type="text" id="shortcutInput" readonly value="Ctrl + Shift + D" />
+        <button id="changeShortcut">Alterar</button>
+      </div>
+      <p class="hint">Clique em Alterar e pressione a nova combinação de teclas.</p>
+    </div>
+  </section>
+
+  <section id="tab-backup" class="tab-content">
+    <div class="card">
+      <label class="row-label">Backup de configurações</label>
+      <p class="hint">Exporte suas configurações e atalhos para um arquivo JSON e importe depois, aqui ou em outra máquina.</p>
+      <div class="button-row">
+        <button id="exportConfig">Exportar</button>
+        <button id="importConfig" class="secondary">Importar</button>
+        <input type="file" id="importFile" accept=".json,application/json" hidden />
+      </div>
+    </div>
+
+    <div class="card danger">
+      <label class="row-label">Restaurar padrões</label>
+      <p class="hint">Volta aparência, comportamento, atalho global e atalhos para o padrão de fábrica.</p>
+      <button id="resetConfig" class="secondary">Restaurar configurações padrão</button>
+    </div>
+  </section>
+
+  <footer>
+    <span id="status"></span>
+    <button id="closeSettings">Fechar</button>
+  </footer>
+
+  <script src="settings.js"></script>
+</body>
+</html>

@@ -3,6 +3,7 @@ const path = require('path');
 const fs = require('fs');
 
 let mainWindow = null;
+let settingsWindow = null;
 let tray = null;
 let currentConfig = {};
 let registeredShortcut = null;
@@ -58,6 +59,33 @@ function registerShortcut(accelerator) {
   return false;
 }
 
+function createSettingsWindow() {
+  if (settingsWindow && !settingsWindow.isDestroyed()) {
+    settingsWindow.focus();
+    return;
+  }
+  settingsWindow = new BrowserWindow({
+    width: 560,
+    height: 680,
+    minWidth: 460,
+    minHeight: 520,
+    title: 'Aqua Dock — Configurações',
+    autoHideMenuBar: true,
+    webPreferences: {
+      nodeIntegration: true,
+      contextIsolation: false,
+    },
+  });
+  settingsWindow.loadFile('settings.html');
+  settingsWindow.on('closed', () => { settingsWindow = null; });
+}
+
+function broadcastConfig() {
+  const cfg = loadConfig();
+  if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('config-updated', cfg);
+  if (settingsWindow && !settingsWindow.isDestroyed()) settingsWindow.webContents.send('config-updated', cfg);
+}
+
 function createTray() {
   if (tray) return;
   // Ícone simples gerado em memória (círculo azul), sem depender de arquivo externo
@@ -68,15 +96,7 @@ function createTray() {
   tray.setToolTip('Aqua Dock');
   const menu = Menu.buildFromTemplate([
     { label: 'Mostrar/Ocultar dock', click: toggleWindow },
-    {
-      label: 'Configurações',
-      click: () => {
-        if (mainWindow) {
-          mainWindow.show();
-          mainWindow.webContents.send('open-panel');
-        }
-      },
-    },
+    { label: 'Configurações', click: createSettingsWindow },
     { type: 'separator' },
     { label: 'Sair', click: () => app.quit() },
   ]);
@@ -112,6 +132,19 @@ function saveConfig(config) {
   }
 }
 
+function dockBounds(config) {
+  const size = config.iconSize || 64;
+  const count = Math.max(1, (config.apps || []).length);
+  const gap = 10;
+  const padding = 36;
+  const length = count * size + (count - 1) * gap + padding;
+  const thickness = size + 56;
+  const vertical = config.position === 'left' || config.position === 'right';
+  return vertical
+    ? { width: thickness, height: length }
+    : { width: length, height: thickness };
+}
+
 function createWindow() {
   const config = loadConfig();
 
@@ -119,8 +152,7 @@ function createWindow() {
   const display = displays[config.monitorIndex] || screen.getPrimaryDisplay();
   const { x: areaX, y: areaY, width: screenWidth, height: screenHeight } = display.workArea;
 
-  const dockWidth = config.dockWidth || 900;
-  const dockHeight = config.dockHeight || 160;
+  const { width: dockWidth, height: dockHeight } = dockBounds(config);
   const position = config.position || 'bottom';
 
   let x, y;
@@ -171,7 +203,12 @@ function createWindow() {
   });
 }
 
-app.whenReady().then(createWindow);
+app.whenReady().then(() => {
+  createWindow();
+  // Na primeira execução (sem config salva), abre as configurações
+  const configPath = path.join(app.getPath('userData'), 'config.json');
+  if (!fs.existsSync(configPath)) createSettingsWindow();
+});
 
 app.on('will-quit', () => {
   globalShortcut.unregisterAll();
@@ -219,11 +256,26 @@ ipcMain.handle('set-config', async (event, config) => {
     }
     const structuralChange =
       config.position !== previous.position ||
-      config.monitorIndex !== previous.monitorIndex ||
-      config.dockWidth !== previous.dockWidth ||
-      config.dockHeight !== previous.dockHeight;
+      config.monitorIndex !== previous.monitorIndex;
     if (structuralChange) {
       recreateWindow();
+    } else {
+      // Ajusta o tamanho da barra sem recriar a janela
+      const { width, height } = dockBounds(config);
+      const bounds = mainWindow.getBounds();
+      if (bounds.width !== width || bounds.height !== height) {
+        const displays = screen.getAllDisplays();
+        const display = displays[config.monitorIndex] || screen.getPrimaryDisplay();
+        const area = display.workArea;
+        const vertical = config.position === 'left' || config.position === 'right';
+        const x = vertical
+          ? (config.position === 'left' ? area.x + 40 : area.x + area.width - width - 40)
+          : area.x + Math.floor((area.width - width) / 2);
+        const y = vertical
+          ? area.y + Math.floor((area.height - height) / 2)
+          : (config.position === 'top' ? area.y + 40 : area.y + area.height - height - 40);
+        mainWindow.setBounds({ x, y, width, height });
+      }
     }
   }
 
@@ -233,6 +285,12 @@ ipcMain.handle('set-config', async (event, config) => {
     args: ['--startup'],
   });
 
+  broadcastConfig();
+  return { success: true };
+});
+
+ipcMain.handle('open-settings', async () => {
+  createSettingsWindow();
   return { success: true };
 });
 
@@ -276,6 +334,7 @@ ipcMain.handle('import-config', async (event, configData) => {
       args: ['--startup'],
     });
     recreateWindow();
+    broadcastConfig();
     return { success: true };
   } catch (e) {
     console.error('Erro ao importar config:', e);
