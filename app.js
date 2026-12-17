@@ -126,11 +126,12 @@ function applyConfig() {
 }
 
 function formatShortcut(shortcut) {
+  if (!shortcut) return 'Ctrl + Shift + D';
   return shortcut
-    .replace('CommandOrControl', 'Ctrl')
-    .replace('Command', 'Cmd')
-    .replace('Control', 'Ctrl')
-    .replace('+', ' + ');
+    .replace(/CommandOrControl/g, 'Ctrl')
+    .replace(/Command/g, 'Cmd')
+    .replace(/Control/g, 'Ctrl')
+    .replace(/\+/g, ' + ');
 }
 
 function renderDock() {
@@ -147,7 +148,7 @@ function renderDock() {
 
     let iconHtml = '';
     if (app.customIcon) {
-      iconHtml = `<img src="file:///${app.customIcon}" onerror="this.style.display='none';this.parentElement.innerHTML='${iconSVG.folder}'" />`;
+      iconHtml = `<img src="file:///${app.customIcon.replace(/\\/g, '/')}" onerror="this.style.display='none';this.parentElement.innerHTML='${iconSVG.folder}'" />`;
     } else {
       iconHtml = iconSVG[app.icon] || iconSVG.folder;
     }
@@ -184,7 +185,7 @@ function renderAppsList() {
     el.className = 'app-item';
     el.innerHTML = `
       <div class="app-icon">
-        ${app.customIcon ? `<img src="file:///${app.customIcon}" onerror="this.style.display='none'" />` : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#ddd">${iconSVG.folder}</div>`}
+        ${app.customIcon ? `<img src="file:///${app.customIcon.replace(/\\/g, '/')}" onerror="this.style.display='none'" />` : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#ddd">${iconSVG.folder}</div>`}
       </div>
       <div class="app-name">${app.name}</div>
       <button class="app-remove" onclick="removeApp(${index})">×</button>
@@ -193,18 +194,25 @@ function renderAppsList() {
   });
 }
 
-function populateMonitors() {
+async function populateMonitors() {
   if (!monitorSelect) return;
-  // Solicita lista de monitores via IPC (precisa adicionar handler no main.js se quiser nomes)
-  // Por enquanto, preenche com índices genéricos
-  const monitorCount = 1; // pode ser melhorado com IPC screen.getAllDisplays()
-  for (let i = 0; i < Math.max(1, monitorCount); i++) {
-    const opt = document.createElement('option');
-    opt.value = i;
-    opt.textContent = `Monitor ${i + 1}`;
-    if (i === config.monitorIndex) opt.selected = true;
-    monitorSelect.appendChild(opt);
+  let monitors = [];
+  try {
+    monitors = await ipcRenderer.invoke('get-monitors');
+  } catch (e) {
+    console.error('Erro ao listar monitores:', e);
   }
+  if (!Array.isArray(monitors) || monitors.length === 0) {
+    monitors = [{ index: 0, label: 'Monitor 1' }];
+  }
+  monitorSelect.innerHTML = '';
+  monitors.forEach((m) => {
+    const opt = document.createElement('option');
+    opt.value = m.index;
+    opt.textContent = m.label;
+    if (m.index === config.monitorIndex) opt.selected = true;
+    monitorSelect.appendChild(opt);
+  });
 }
 
 function launch(app) {
@@ -213,7 +221,12 @@ function launch(app) {
     return;
   }
   try {
-    if (typeof shell !== 'undefined') {
+    if (/^[a-zA-Z]:[\\/]/.test(app.url) || app.url.startsWith('\\\\')) {
+      // Caminho local do Windows (arquivo, pasta ou executável)
+      shell.openPath(app.url).then((err) => {
+        if (err) alert('Não foi possível abrir: ' + app.name);
+      });
+    } else if (typeof shell !== 'undefined') {
       shell.openExternal(app.url);
     } else {
       window.open(app.url, '_blank');
@@ -224,10 +237,14 @@ function launch(app) {
 }
 
 async function saveConfig() {
+  const checkedValue = (name, fallback) => {
+    const el = document.querySelector(`input[name="${name}"]:checked`);
+    return el ? el.value : fallback;
+  };
   const newConfig = {
     opacity: parseInt(opacityInput.value),
-    position: document.querySelector('input[name="position"]:checked').value,
-    theme: document.querySelector('input[name="theme"]:checked').value,
+    position: checkedValue('position', config.position || 'bottom'),
+    theme: checkedValue('theme', config.theme || 'aqua'),
     alwaysOnTop: toggleAlwaysOnTop.checked,
     magnification: toggleMagnification.checked,
     autoStart: toggleAutoStart.checked,
@@ -270,11 +287,17 @@ async function resetConfigDefaults() {
 }
 
 // Event listeners gerais
+let saveTimer = null;
+function saveConfigDebounced() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveConfig, 300);
+}
+
 opacityInput.addEventListener('input', (e) => {
   opacityValue.textContent = e.target.value + '%';
   dock.style.opacity = e.target.value / 100;
   config.opacity = parseInt(e.target.value);
-  saveConfig();
+  saveConfigDebounced();
 });
 
 iconSizeInput.addEventListener('input', (e) => {
@@ -283,7 +306,7 @@ iconSizeInput.addEventListener('input', (e) => {
   config.iconSize = size;
   document.documentElement.style.setProperty('--icon-size', size + 'px');
   renderDock();
-  saveConfig();
+  saveConfigDebounced();
 });
 
 toggleAlwaysOnTop.addEventListener('change', saveConfig);
@@ -336,9 +359,12 @@ addAppBtn.onclick = async () => {
     alert('Preencha nome e URL/caminho.');
     return;
   }
-  apps.push({ name, url, icon: 'folder', customIcon: null });
+  const iconInput = document.getElementById('newAppIcon');
+  const iconFile = iconInput && iconInput.files && iconInput.files[0];
+  apps.push({ name, url, icon: 'folder', customIcon: iconFile ? iconFile.path : null });
   newAppName.value = '';
   newAppUrl.value = '';
+  if (iconInput) iconInput.value = '';
   saveConfig();
   renderDock();
   renderAppsList();
@@ -413,6 +439,11 @@ closePanelBtn2.onclick = () => panel.classList.add('hidden');
 handle.addEventListener('click', async () => {
   await loadConfig();
   panel.classList.toggle('hidden');
+});
+
+ipcRenderer.on('open-panel', async () => {
+  await loadConfig();
+  panel.classList.remove('hidden');
 });
 
 loadConfig();

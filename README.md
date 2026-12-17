@@ -183,24 +183,22 @@ O script deve ser executado dentro da pasta do projeto: ele cria o
 `.gitignore` se necessário, inicializa o repositório, faz o commit inicial,
 pede a URL do repositório remoto e envia o código para a branch `main`.
 
-## Observações e recursos em andamento
+## Versões
 
-- Os atalhos padrão **Arquivos**, **Fotos** e **Ajustes** usam o caminho
-  simulado `.` e, por enquanto, apenas exibem um aviso ao clicar. Para
-  abrir algo de verdade, adicione atalhos com URLs pelo painel.
-- Atalhos adicionados pelo painel usam o ícone de pasta; o `app.js` já
-  sabe exibir um ícone personalizado (`customIcon`), mas ainda não há um
-  seletor de ícone na interface.
-- O `app.js` já traz a lógica de painel em abas, lista de atalhos com
-  remoção, atalho global customizável, seleção de monitor e
-  exportar/importar configurações, mas os elementos correspondentes ainda
-  não estão no `index.html` atual, e os handlers de exportação/importação
-  e a bandeja do sistema (tray) ainda não estão no `main.js`. São recursos
-  em andamento — ao testar esta versão, confira o console do Electron se
-  algo do painel não responder.
-- O renderer usa `nodeIntegration: true` e `contextIsolation: false`.
-  Para distribuir a terceiros, vale migrar para `contextBridge` com preload.
+O histórico de versões fica no [CHANGELOG.md](CHANGELOG.md). Versão atual:
+**v1.1.0** — bandeja do sistema, export/import de configurações,
+multi-monitor, atalho global customizável, ícones personalizados e
+correções da revisão completa do código.
 
-## Licença
+## Observações
 
-Projeto pessoal, ainda sem licença definida neste repositório.
+- Os atalhos padrão "Arquivos", "Fotos" e "Ajustes" usam caminho local
+  simulado (`url: '.'`) e exibem um aviso ao clicar; troque-os por caminhos
+  reais pelo painel ou direto na lista `apps` em `app.js`. Caminhos do
+  Windows (`C:\...`) e URLs abrem de verdade.
+- Ícones personalizados são carregados de arquivos locais (`file:///`); ao
+  exportar a configuração para outra máquina, os caminhos dos ícones
+  precisam existir lá também.
+- O renderer usa `nodeIntegration: true` e `contextIsolation: false`
+  (necessário para o `ipcRenderer`/`shell` atuais). Para um app distribuído
+  a terceiros, considere migrar para `contextBridge` com preload.

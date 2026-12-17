@@ -34,6 +34,11 @@
     </div>
 
     <div class="config-section">
+      <label>Monitor</label>
+      <select id="monitorSelect"></select>
+    </div>
+
+    <div class="config-section">
       <div class="range-row">
         <label>Tamanho dos Ícones</label>
         <input type="range" id="iconSize" min="32" max="128" value="64" />
@@ -61,6 +66,11 @@
         <input type="checkbox" id="toggleAutoHide" />
         Ocultar automaticamente
       </label>
+      <br />
+      <label>
+        <input type="checkbox" id="toggleStartHidden" />
+        Iniciar oculto (mostrar pelo atalho ou bandeja)
+      </label>
     </div>
 
     <hr />
@@ -76,16 +86,41 @@
 
     <hr />
 
+    <div class="config-section">
+      <label>Atalho global (mostrar/ocultar)</label>
+      <div class="range-row">
+        <input type="text" id="shortcutInput" readonly value="Ctrl + Shift + D" />
+        <button id="changeShortcut">Alterar</button>
+      </div>
+    </div>
+
+    <hr />
+
+    <h4>Atalhos do dock</h4>
+    <div id="appsList"></div>
+
     <h4>Adicionar atalho</h4>
     <input type="text" id="newAppName" placeholder="Nome do app" />
     <input type="text" id="newAppUrl" placeholder="URL ou caminho" />
+    <label>Ícone personalizado (opcional)
+      <input type="file" id="newAppIcon" accept="image/*" />
+    </label>
     <button id="addApp">Adicionar</button>
     <hr />
+    <div class="config-section">
+      <label>Backup de configurações</label>
+      <div class="button-group">
+        <button id="exportConfig">Exportar</button>
+        <button id="importConfig">Importar</button>
+        <input type="file" id="importFile" accept=".json,application/json" hidden />
+      </div>
+    </div>
     <div class="button-group">
       <button id="resetApps">Restaurar atalhos padrão</button>
       <button id="resetConfig">Restaurar configurações padrão</button>
     </div>
     <button id="closePanel">Fechar</button>
+    <button id="closePanel2">Fechar painel</button>
   </div>
 
   <script src="app.js"></script>
