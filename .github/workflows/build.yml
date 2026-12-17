@@ -1,0 +1,45 @@
+name: Build instalador Windows
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag da release que receberá o instalador (ex.: v1.2.0)"
+        required: true
+        default: "v1.2.0"
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.tag || github.event.release.tag_name }}
+
+      - name: Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm install
+
+      - name: Gerar instalador (.exe)
+        run: npm run dist
+
+      - name: Anexar instalador à release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = "${{ github.event.inputs.tag || github.event.release.tag_name }}"
+          $files = Get-ChildItem dist/*.exe | ForEach-Object { $_.FullName }
+          Write-Host "Anexando à release $tag : $files"
+          gh release upload $tag $files --clobber
