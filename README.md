@@ -105,8 +105,8 @@ npm run dist
 ```
 
 > **Observação:** a configuração de build no `package.json` espera um ícone
-> em `assets/icon.ico`. Se a pasta `assets/` não existir no seu clone, crie-a
-> e coloque o ícone antes de gerar o instalador.
+> O ícone do instalador fica em `assets/icon.ico` (16–256 px), com o
+> `assets/icon.png` (1024 px) como fonte editável.
 
 ## Como usar
 
