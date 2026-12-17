@@ -1,7 +1,7 @@
 {
   "name": "aqua-dock",
   "productName": "Aqua Dock",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Dock estilo macOS/Aqua para Windows",
   "main": "main.js",
   "scripts": {

@@ -2,6 +2,17 @@
 
 Todas as mudanças relevantes do Aqua Dock são registradas aqui, por versão.
 
+## v1.2.1 — 2026-12-17
+
+### Corrigido
+
+- Instalador e executável agora usam o ícone do AquaDock
+  (`assets/icon.ico`): o build da v1.2.0 compilava a partir da tag
+  anterior ao upload do ícone e saía com o ícone padrão do Electron.
+- CI: electron-builder roda com `--publish never`; o anexo do instalador
+  à release é feito pelo passo `gh release upload` (a tentativa de
+  publicação automática sem `GH_TOKEN` derrubava o job).
+
 ## v1.2.0 — 2026-12-16
 
 Correção do problema "abro o app e não consigo configurar nada": o painel

@@ -187,7 +187,7 @@ pede a URL do repositório remoto e envia o código para a branch `main`.
 ## Versões
 
 O histórico de versões fica no [CHANGELOG.md](CHANGELOG.md). Versão atual:
-**v1.2.0** — janela de Configurações própria com abas (aparência,
+**v1.2.1** — janela de Configurações própria com abas (aparência,
 atalhos e ícones, comportamento, backup), barra com tamanho dinâmico e
 arrastar arquivos para criar atalhos.
 
