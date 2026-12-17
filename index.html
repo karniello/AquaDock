@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aqua Dock</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="dock" id="dock"></div>
+
+  <div class="dock-handle" id="handle">⋮</div>
+
+  <div class="panel hidden" id="panel">
+    <h3>Aqua Dock</h3>
+    <p>Clique nos ícones para abrir aplicativos/sites.</p>
+
+    <label>
+      <input type="checkbox" id="toggleAlwaysOnTop" />
+      Sempre no topo
+    </label>
+    <br />
+    <label>
+      <input type="checkbox" id="toggleMagnification" checked />
+      Ampliar ícones no hover
+    </label>
+    <br />
+    <label>
+      <input type="checkbox" id="toggleAutoStart" />
+      Iniciar automaticamente com o Windows
+    </label>
+    <hr />
+
+    <h4>Adicionar atalho</h4>
+    <input type="text" id="newAppName" placeholder="Nome do app" />
+    <input type="text" id="newAppUrl" placeholder="URL ou caminho" />
+    <button id="addApp">Adicionar</button>
+    <hr />
+    <button id="resetApps">Restaurar padrão</button>
+    <button id="closePanel">Fechar</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
