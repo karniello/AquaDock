@@ -1,7 +1,14 @@
+/*
+ * AquaDock — dock estilo macOS/Aqua para Windows (Electron)
+ * Autor: Ápio Carniello e Silva
+ * Empresa: Marion
+ * Processo principal: janela do dock, bandeja, atalhos e configurações.
+ */
 const { app, BrowserWindow, globalShortcut, shell, ipcMain, screen, Tray, Menu, nativeImage } = require('electron');
 const path = require('path');
 const fs = require('fs');
 
+// AquaDock — Ápio Carniello e Silva (Marion)
 let mainWindow = null;
 let settingsWindow = null;
 let tray = null;

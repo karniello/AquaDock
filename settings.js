@@ -1,3 +1,9 @@
+/*
+ * AquaDock — dock estilo macOS/Aqua para Windows (Electron)
+ * Autor: Ápio Carniello e Silva
+ * Empresa: Marion
+ * Renderer da janela de Configurações: abas, atalhos e backup.
+ */
 const { ipcRenderer } = require('electron');
 
 const $ = (id) => document.getElementById(id);

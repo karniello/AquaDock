@@ -187,9 +187,10 @@ pede a URL do repositório remoto e envia o código para a branch `main`.
 ## Versões
 
 O histórico de versões fica no [CHANGELOG.md](CHANGELOG.md). Versão atual:
-**v1.2.1** — janela de Configurações própria com abas (aparência,
-atalhos e ícones, comportamento, backup), barra com tamanho dinâmico e
-arrastar arquivos para criar atalhos.
+**v1.2.2** — marcas de autoria no código e nos metadados (sem mudança de
+comportamento), sobre a v1.2.1: janela de Configurações própria com abas
+(aparência, atalhos e ícones, comportamento, backup), barra com tamanho
+dinâmico e arrastar arquivos para criar atalhos.
 
 ## Observações
 
@@ -203,3 +204,7 @@ arrastar arquivos para criar atalhos.
 - O renderer usa `nodeIntegration: true` e `contextIsolation: false`
   (necessário para o `ipcRenderer`/`shell` atuais). Para um app distribuído
   a terceiros, considere migrar para `contextBridge` com preload.
+
+## Autor
+
+Ápio Carniello e Silva — Marion

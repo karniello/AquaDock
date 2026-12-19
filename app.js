@@ -1,3 +1,9 @@
+/*
+ * AquaDock — dock estilo macOS/Aqua para Windows (Electron)
+ * Autor: Ápio Carniello e Silva
+ * Empresa: Marion
+ * Renderer da barra do dock: ícones, magnificação e interações.
+ */
 const { ipcRenderer, shell } = require('electron');
 
 const dock = document.getElementById('dock');

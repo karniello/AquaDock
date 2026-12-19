@@ -1,4 +1,8 @@
 # build.ps1
+# AquaDock — dock estilo macOS/Aqua para Windows (Electron)
+# Autor: Ápio Carniello e Silva
+# Empresa: Marion
+# Script de build local do instalador (.exe) no Windows.
 Write-Host "=== Aqua Dock - Build do .exe ===" -ForegroundColor Cyan
 
 if (-not (Get-Command node -ErrorAction SilentlyContinue)) {

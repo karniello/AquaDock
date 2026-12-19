@@ -1,8 +1,9 @@
 {
   "name": "aqua-dock",
   "productName": "Aqua Dock",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Dock estilo macOS/Aqua para Windows",
+  "author": "Ápio Carniello e Silva (Marion)",
   "main": "main.js",
   "scripts": {
     "start": "electron .",

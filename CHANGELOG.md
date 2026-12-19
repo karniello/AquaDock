@@ -2,6 +2,16 @@
 
 Todas as mudanças relevantes do Aqua Dock são registradas aqui, por versão.
 
+## v1.2.2 — 2026-12-19
+
+### Alterado
+
+- Marcas de autoria no código-fonte e nos metadados do projeto:
+  cabeçalhos de autoria nos arquivos principais, campo `author` no
+  `package.json` e seção Autor no README (Ápio Carniello e Silva —
+  Marion). Apenas comentários e metadados; nenhum comportamento do
+  app foi alterado.
+
 ## v1.2.1 — 2026-12-17
 
 ### Corrigido
